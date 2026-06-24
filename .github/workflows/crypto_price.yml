@@ -1,0 +1,19 @@
+name: Check Crypto Prices
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch-prices:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Fetch BTC and ETH Prices
+      run: |
+        prices=$(curl -s "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd")
+        btc=$(echo $prices | jq '.bitcoin.usd')
+        eth=$(echo $prices | jq '.ethereum.usd')
+        
+        echo "========================================="
+        echo "Bitcoin (BTC): \$${btc}"
+        echo "Ethereum (ETH): \$${eth}"
+        echo "========================================="
